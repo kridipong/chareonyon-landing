@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เจริญยนต์ เชียงราย — ผู้เชี่ยวชาญอะไหล่รถยนต์</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        racing: { 50:'#fef2f2',100:'#fee2e2',200:'#fecaca',300:'#fca5a5',400:'#f87171',500:'#dc2626',600:'#b91c1c',700:'#991b1b',800:'#7f1d1d',900:'#450a0a' },
+        graphite: { 50:'#f5f5f5',100:'#e5e5e5',200:'#d4d4d4',300:'#a3a3a3',400:'#737373',500:'#404040',600:'#262626',700:'#1a1a1a',800:'#171717',900:'#0d0d0d' },
+        silver: { 50:'#f8f9fa',100:'#f1f3f5',200:'#e9ecef',300:'#dee2e6',400:'#ced4da',500:'#adb5bd',600:'#868e96',700:'#495057',800:'#343a40',900:'#212529' }
+      },
+      fontFamily: { thai: ['"Noto Sans Thai"','"Prompt"','sans-serif'] }
+    }
+  }
+}
+</script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800;900&display=swap');
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Noto Sans Thai','Prompt',sans-serif; }
+
+  /* ── Hero Grid Pattern ── */
+  .hero-grid {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* ── Blueprint lines ── */
+  .blueprint-bg {
+    background-image: radial-gradient(circle at 1px 1px, rgba(220,38,38,0.06) 1px, transparent 0);
+    background-size: 32px 32px;
+  }
+
+  /* ── Counters ── */
+  .counter-value { display: inline-block; }
+
+  /* ── CTA Glow ── */
+  .cta-glow { box-shadow: 0 0 30px rgba(220,38,38,0.3), 0 0 60px rgba(220,38,38,0.1); }
+  .cta-glow:hover { box-shadow: 0 0 40px rgba(220,38,38,0.4), 0 0 80px rgba(220,38,38,0.15); }
+
+  /* ── Logo hover ── */
+  .brand-logo-card { transition: all 0.3s ease; }
+  .brand-logo-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+
+  /* ── Branch card ── */
+  .branch-card { transition: all 0.25s ease; }
+  .branch-card:hover { transform: translateY(-4px); }
+
+  /* ── Engineering accent divider ── */
+  .eng-divider {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #dc2626, transparent);
+  }
+  .eng-divider-thin {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(220,38,38,0.3), transparent);
+  }
+
+  /* ── Counter animation ── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in { animation: fadeInUp 0.6s ease forwards; }
+
+  /* ── OEM badge ring ── */
+  .oem-ring { border: 2px solid rgba(220,38,38,0.2); }
+
+  /* ── Timeline ── */
+  .timeline-line { position: relative; }
+  .timeline-line::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, #dc2626, rgba(220,38,38,0.1));
+  }
+
+  /* ── Final CTA background ── */
+  .cta-banner {
+    background:
+      linear-gradient(135deg, rgba(26,26,26,0.97) 0%, rgba(13,13,13,0.98) 100%),
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(220,38,38,0.04) 40px, rgba(220,38,38,0.04) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(220,38,38,0.04) 40px, rgba(220,38,38,0.04) 41px);
+  }
+
+  /* ── Background image overlay ── */
+  .bg-image-overlay { position: relative; }
+  .bg-image-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('bg-hero.jpg') center/cover no-repeat;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .bg-image-overlay > * { position: relative; z-index: 1; }
+
+  @media (max-width: 640px) {
+    .hero-grid { background-size: 30px 30px; }
+  }
+</style>
+</head>
+<body class="bg-white text-graphite-800">
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  HERO                                                 -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="relative min-h-screen bg-graphite-900 overflow-hidden flex items-center"
+  style="background-image: 
+    linear-gradient(rgba(15,27,45,0.85) 0%, rgba(15,27,45,0.92) 100%),
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+    url('hero-bg.jpg');
+    background-size: cover, 60px 60px, 60px 60px, cover;
+    background-position: center, 0 0, 0 0, center;">
+
+  <!-- Decorative CAD line -->
+  <div class="absolute inset-0 pointer-events-none opacity-[0.07]">
+    <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <line x1="0" y1="200" x2="1440" y2="200" stroke="#dc2626" stroke-width="0.5"/>
+      <line x1="0" y1="400" x2="1440" y2="400" stroke="#dc2626" stroke-width="0.5"/>
+      <line x1="0" y1="600" x2="1440" y2="600" stroke="#dc2626" stroke-width="0.5"/>
+      <line x1="0" y1="800" x2="1440" y2="800" stroke="#dc2626" stroke-width="0.5"/>
+      <line x1="300" y1="0" x2="300" y2="900" stroke="#dc2626" stroke-width="0.5"/>
+      <line x1="600" y1="0" x2="600" y2="900" stroke="#dc2626" stroke-width="0.5"/>
+      <line x1="900" y1="0" x2="900" y2="900" stroke="#dc2626" stroke-width="0.5"/>
+      <line x1="1200" y1="0" x2="1200" y2="900" stroke="#dc2626" stroke-width="0.5"/>
+      <rect x="50" y="50" width="100" height="60" fill="none" stroke="white" stroke-width="0.5" rx="4"/>
+      <rect x="1290" y="750" width="80" height="50" fill="none" stroke="white" stroke-width="0.5" rx="4"/>
+      <circle cx="200" cy="700" r="40" fill="none" stroke="white" stroke-width="0.5"/>
+      <circle cx="1200" cy="150" r="30" fill="none" stroke="white" stroke-width="0.5"/>
+      <path d="M100 500 L200 450 L300 520 L400 480 L500 550" fill="none" stroke="white" stroke-width="0.5"/>
+    </svg>
+  </div>
+
+  <!-- Red accent bar top -->
+  <div class="absolute top-0 left-0 w-full h-1 bg-racing-600"></div>
+
+  <div class="relative z-10 w-full max-w-6xl mx-auto px-6 py-20">
+    <!-- Language Switcher -->
+    <div class="absolute top-6 right-6 md:top-8 md:right-8 flex items-center gap-1 bg-graphite-800/80 backdrop-blur-sm rounded-full p-1 border border-graphite-700/50">
+      <button onclick="setLang('th')" class="lang-btn lang-th px-3 py-1 text-xs font-bold rounded-full transition-all text-silver-400 hover:text-white" data-lang="th">TH</button>
+      <button onclick="setLang('en')" class="lang-btn lang-en px-3 py-1 text-xs font-bold rounded-full transition-all text-silver-400 hover:text-white" data-lang="en">EN</button>
+      <button onclick="setLang('mm')" class="lang-btn lang-mm px-3 py-1 text-xs font-bold rounded-full transition-all text-silver-400 hover:text-white" data-lang="mm">MM</button>
+      <button onclick="setLang('lo')" class="lang-btn lang-lo px-3 py-1 text-xs font-bold rounded-full transition-all text-silver-400 hover:text-white" data-lang="lo">LA</button>
+    </div>
+    <!-- Badge -->
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 border border-racing-600/30 rounded-full mb-8">
+      <span class="w-2 h-2 rounded-full bg-racing-500"></span>
+      <span class="text-racing-400 text-lg tracking-[0.15em] uppercase font-medium" data-i18n="heroBadge">ผู้เชี่ยวชาญอะไหล่ 3 สาขา · เชียงราย</span>
+    </div>
+
+    <!-- Brand -->
+    <h1 class="text-6xl md:text-8xl lg:text-9xl font-black text-white leading-[0.9] tracking-tight mb-3">
+      เจริญยนต์
+    </h1>
+    <p class="text-xl md:text-2xl text-silver-400 font-medium tracking-widest uppercase mb-8">
+      Charoen Yon Chiang Rai
+    </p>
+
+    <!-- Tagline -->
+    <p class="text-xl md:text-3xl font-bold text-white max-w-2xl leading-tight mb-4">
+      <span data-i18n="heroTagline1">ผู้เชี่ยวชาญอะไหล่รถยนต์</span><br class="hidden sm:block">
+      <span class="text-racing-400" data-i18n="heroTagline2">ที่ช่างไว้วางใจ</span>
+    </p>
+    <p class="text-silver-500 text-2xl md:text-3xl max-w-xl mb-10 leading-relaxed" data-i18n="heroDesc">
+      ร้านอะไหล่รถยนต์ครบวงจร บริการด้วยความเชี่ยวชาญ 
+      มากประสบการณ์กว่า 50 ปี 3 สาขาทั่วเชียงราย
+    </p>
+
+    <!-- Stats row -->
+    <div class="flex flex-wrap gap-8 md:gap-14 mb-12">
+      <div>
+        <span class="text-3xl md:text-4xl font-black text-white">50+</span>
+        <span class="block text-silver-500 text-xs tracking-wider mt-1" data-i18n="statYears">ปี</span>
+      </div>
+      <div>
+        <span class="text-3xl md:text-4xl font-black text-white">3</span>
+        <span class="block text-silver-500 text-xs tracking-wider mt-1" data-i18n="statBranches">สาขา</span>
+      </div>
+      <div>
+        <span class="text-3xl md:text-4xl font-black text-white">100,000+</span>
+        <span class="block text-silver-500 text-xs tracking-wider mt-1" data-i18n="statParts">รายการอะไหล่</span>
+      </div>
+      <div>
+        <span class="text-3xl md:text-4xl font-black text-white">15+</span>
+        <span class="block text-silver-500 text-xs tracking-wider mt-1" data-i18n="statBrands">แบรนด์ชั้นนำ</span>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <a href="#" target="_blank" rel="noopener"
+       class="group inline-flex items-center gap-3 px-8 py-4 bg-racing-600 hover:bg-racing-500 text-white 
+              font-bold text-lg rounded-full cta-glow transition-all duration-300">
+      <span class="text-xl">🔎</span>
+      <span data-i18n="heroCta">ค้นหาอะไหล่ / Search Parts</span>
+      <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  ABOUT / TIMELINE                                      -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="py-20 md:py-28 bg-white blueprint-bg bg-image-overlay">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <span class="text-racing-600 text-sm font-bold tracking-[0.2em] uppercase" data-i18n="aboutLabel">เรื่องราวของเรา</span>
+      <div class="eng-divider w-16 mx-auto mt-3 mb-5"></div>
+      <h2 class="text-3xl md:text-5xl font-black text-graphite-900" data-i18n="aboutTitle">จากร้านดั้งเดิม สู่ผู้เชี่ยวชาญ<br class="hidden sm:block">อะไหล่ยุคดิจิทัล</h2>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline-line pl-12 space-y-12 max-w-2xl mx-auto">
+      <div class="relative animate-fade-in">
+        <div class="absolute -left-12 top-0 w-8 h-8 rounded-full bg-racing-600 flex items-center justify-center text-white text-xs font-bold">1</div>
+        <h3 class="text-xl font-bold text-graphite-900" data-i18n="timeline1Title">ร้านอะไหล่ดั้งเดิม</h3>
+        <p class="text-graphite-900 mt-1" data-i18n="timeline1Desc">จุดเริ่มต้นร้านอะไหล่รถยนต์เล็กๆ ในเชียงราย สะสมความรู้และประสบการณ์</p>
+      </div>
+      <div class="relative animate-fade-in" style="animation-delay:0.15s">
+        <div class="absolute -left-12 top-0 w-8 h-8 rounded-full bg-racing-600 flex items-center justify-center text-white text-xs font-bold">2</div>
+        <h3 class="text-xl font-bold text-graphite-900" data-i18n="timeline2Title">ขยายสาขา</h3>
+        <p class="text-graphite-900 mt-1" data-i18n="timeline2Desc">จากร้านเดียว สู่ 3 สาขาทั่วเชียงราย พร้อมคลังสินค้าขนาดใหญ่</p>
+      </div>
+      <div class="relative animate-fade-in" style="animation-delay:0.3s">
+        <div class="absolute -left-12 top-0 w-8 h-8 rounded-full bg-racing-600 flex items-center justify-center text-white text-xs font-bold">3</div>
+        <h3 class="text-xl font-bold text-graphite-900" data-i18n="timeline3Title">ผู้เชี่ยวชาญอะไหล่</h3>
+        <p class="text-graphite-900 mt-1" data-i18n="timeline3Desc">ทีมงานมากประสบการณ์ รู้ลึกทุกยี่ห้อ อะไหล่ OEM และเทียบคุณภาพสูง</p>
+      </div>
+      <div class="relative animate-fade-in" style="animation-delay:0.45s">
+        <div class="absolute -left-12 top-0 w-8 h-8 rounded-full bg-racing-600 flex items-center justify-center text-white text-xs font-bold">4</div>
+        <h3 class="text-xl font-bold text-graphite-900" data-i18n="timeline4Title">ยุคดิจิทัล</h3>
+        <p class="text-graphite-900 mt-1" data-i18n="timeline4Desc">ค้นหาอะไหล่ง่ายๆ ผ่านระบบออนไลน์ สั่งได้ทันที สะดวก รวดเร็ว</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  TRUSTED BRANDS                                        -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="py-20 md:py-28 bg-graphite-50">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-14">
+      <span class="text-racing-600 text-sm font-bold tracking-[0.2em] uppercase" data-i18n="brandsLabel">แบรนด์ที่เราเป็นตัวแทนจำหน่าย</span>
+      <div class="eng-divider w-16 mx-auto mt-3 mb-5"></div>
+      <h2 class="text-3xl md:text-5xl font-black text-graphite-900" data-i18n="brandsTitle">แบรนด์ชั้นนำที่คุณวางใจได้</h2>
+      <p class="text-silver-600 mt-3 max-w-xl mx-auto" data-i18n="brandsDesc">อะไหล่คุณภาพจากผู้ผลิตอุปกรณ์เดิม (OEM) และแบรนด์ระดับโลก</p>
+    </div>
+
+    <!-- Brand Logos - let PNG dictate card size -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+      <div class="brand-logo-card bg-white rounded-xl p-4 flex items-center justify-center shadow-sm border border-silver-200 cursor-pointer">
+        <img src="brands/TRW%20%E0%B8%97%E0%B8%B5%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%94%E0%B8%B1%E0%B8%9A%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%A7.png" alt="TRW" class="w-full">
+      </div>
+      <div class="brand-logo-card bg-white rounded-xl p-4 flex items-center justify-center shadow-sm border border-silver-200 cursor-pointer">
+        <img src="brands/AISIN%20%E0%B9%84%E0%B8%AD%E0%B8%8A%E0%B8%B4%E0%B8%99.png" alt="AISIN" class="w-full">
+      </div>
+      <div class="brand-logo-card bg-white rounded-xl p-4 flex items-center justify-center shadow-sm border border-silver-200 cursor-pointer">
+        <img src="brands/BOSCH%20%E0%B8%9A%E0%B8%AD%E0%B8%AA%E0%B8%8A%E0%B9%8C.png" alt="BOSCH" class="w-full">
+      </div>
+      <div class="brand-logo-card bg-white rounded-xl p-4 flex items-center justify-center shadow-sm border border-silver-200 cursor-pointer">
+        <img src="brands/brembo%20%E0%B9%80%E0%B8%9A%E0%B8%A3%E0%B8%A1%E0%B9%82%E0%B8%9A%E0%B9%89.png" alt="brembo" class="w-full">
+      </div>
+      <div class="brand-logo-card bg-white rounded-xl p-4 flex items-center justify-center shadow-sm border border-silver-200 cursor-pointer">
+        <img src="brands/ADVICS%20%E0%B9%81%E0%B8%AD%E0%B8%94%E0%B8%A7%E0%B8%B4%E0%B8%84%E0%B8%AA%E0%B9%8C.png" alt="ADVICS" class="w-full">
+      </div>
+      <div class="brand-logo-card bg-white rounded-xl p-4 flex items-center justify-center shadow-sm border border-silver-200 cursor-pointer">
+        <img src="brands/KYB%20%E0%B8%84%E0%B8%B2%E0%B8%A2%E0%B8%B2%E0%B8%9A%E0%B8%B2.png" alt="KYB" class="w-full">
+      </div>
+      <div class="brand-logo-card bg-white rounded-xl p-4 flex items-center justify-center shadow-sm border border-silver-200 cursor-pointer">
+        <img src="brands/333%20%E0%B8%95%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B8%B2%E0%B8%A1.png" alt="333" class="w-full">
+      </div>
+      <div class="brand-logo-card bg-white rounded-xl p-4 flex items-center justify-center shadow-sm border border-silver-200 cursor-pointer">
+        <img src="brands/CTR%20%E0%B8%8B%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C.png" alt="CTR" class="w-full">
+      </div>
+      <div class="brand-logo-card bg-white rounded-xl p-4 flex items-center justify-center shadow-sm border border-silver-200 cursor-pointer">
+        <img src="brands/EXEDY%20%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%81%E0%B8%8B%E0%B8%B5%E0%B8%94%E0%B8%B5%E0%B9%89.png" alt="EXEDY" class="w-full">
+      </div>
+      <div class="brand-logo-card bg-white rounded-xl p-4 flex items-center justify-center shadow-sm border border-silver-200 cursor-pointer">
+        <img src="brands/MAHLE%20%E0%B8%A1%E0%B8%B2%E0%B8%AB%E0%B9%8C%E0%B9%80%E0%B8%A5.png" alt="MAHLE" class="w-full">
+      </div>
+      <div class="brand-logo-card bg-white rounded-xl p-4 flex items-center justify-center shadow-sm border border-silver-200 cursor-pointer">
+        <img src="brands/NTN%20%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99.png" alt="NTN" class="w-full">
+      </div>
+      <div class="brand-logo-card bg-white rounded-xl p-4 flex items-center justify-center shadow-sm border border-silver-200 cursor-pointer">
+        <img src="brands/RBI%20%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B5%E0%B9%84%E0%B8%AD.png" alt="RBI" class="w-full">
+      </div>
+      <div class="brand-logo-card bg-white rounded-xl p-4 flex items-center justify-center shadow-sm border border-silver-200 cursor-pointer">
+        <img src="brands/SKR%20%E0%B9%80%E0%B8%AD%E0%B8%AA%E0%B9%80%E0%B8%84%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C.png" alt="SKR" class="w-full">
+      </div>
+      <div class="brand-logo-card bg-white rounded-xl p-4 flex items-center justify-center shadow-sm border border-silver-200 cursor-pointer">
+        <img src="brands/TOKICO%20%E0%B9%82%E0%B8%95%E0%B8%81%E0%B8%B4%E0%B9%82%E0%B8%81%E0%B8%B0.png" alt="TOKICO" class="w-full">
+      </div>
+      <div class="brand-logo-card bg-white rounded-xl p-4 flex items-center justify-center shadow-sm border border-silver-200 cursor-pointer">
+        <img src="brands/Compact%20%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B9%81%E0%B8%9E%E0%B9%87%E0%B8%84.png" alt="Compact" class="w-full">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  WHY TRUST US                                          -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="py-20 md:py-28 bg-white bg-image-overlay">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-14">
+      <span class="text-racing-600 text-sm font-bold tracking-[0.2em] uppercase" data-i18n="trustLabel">ทำไมลูกค้าไว้ใจเรา</span>
+      <div class="eng-divider w-16 mx-auto mt-3 mb-5"></div>
+      <h2 class="text-3xl md:text-5xl font-black text-graphite-900" data-i18n="trustTitle">เพราะเราคือผู้เชี่ยวชาญ<br class="hidden sm:block">ที่คุณวางใจได้</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="bg-graphite-50 rounded-xl p-7 border border-silver-200 hover:border-racing-400/30 transition-all duration-200">
+        <div class="w-12 h-12 rounded-full bg-racing-600/10 flex items-center justify-center mb-4">
+          <span class="text-2xl">🏆</span>
+        </div>
+        <h3 class="text-xl font-bold text-graphie-900 mb-2" data-i18n="trust1Title">เปิดมานาน ไว้ใจได้</h3>
+        <p class="text-silver-600" data-i18n="trust1Desc">มากว่า 50 ปี ที่เจริญยนต์เป็นที่พึ่งของช่างและเจ้าของรถในเชียงราย</p>
+      </div>
+      <div class="bg-graphite-50 rounded-xl p-7 border border-silver-200 hover:border-racing-400/30 transition-all duration-200">
+        <div class="w-12 h-12 rounded-full bg-racing-600/10 flex items-center justify-center mb-4">
+          <span class="text-2xl">📍</span>
+        </div>
+        <h3 class="text-xl font-bold text-graphite-900 mb-2" data-i18n="trust2Title">หลายสาขา หาได้สะดวก</h3>
+        <p class="text-silver-600" data-i18n="trust2Desc">3 สาขาทั่วเชียงราย พร้อมคลังสินค้ารองรับทุกความต้องการ</p>
+      </div>
+      <div class="bg-graphite-50 rounded-xl p-7 border border-silver-200 hover:border-racing-400/30 transition-all duration-200">
+        <div class="w-12 h-12 rounded-full bg-racing-600/10 flex items-center justify-center mb-4">
+          <span class="text-2xl">🧠</span>
+        </div>
+        <h3 class="text-xl font-bold text-graphite-900 mb-2" data-i18n="trust3Title">ให้คำแนะนำจริง</h3>
+        <p class="text-silver-600" data-i18n="trust3Desc">ทีมงานมากประสบการณ์ แนะนำอะไหล่ที่ใช่ ไม่ขายของที่ไม่จำเป็น</p>
+      </div>
+      <div class="bg-graphite-50 rounded-xl p-7 border border-silver-200 hover:border-racing-400/30 transition-all duration-200">
+        <div class="w-12 h-12 rounded-full bg-racing-600/10 flex items-center justify-center mb-4">
+          <span class="text-2xl">⚙️</span>
+        </div>
+        <h3 class="text-xl font-bold text-graphite-900 mb-2" data-i18n="trust4Title">อะไหล่ OEM แท้</h3>
+        <p class="text-silver-600" data-i18n="trust4Desc">ตัวแทนจำหน่ายแบรนด์ชั้นนำ อะไหล่แท้และเทียบคุณภาพสูง</p>
+      </div>
+      <div class="bg-graphite-50 rounded-xl p-7 border border-silver-200 hover:border-racing-400/30 transition-all duration-200">
+        <div class="w-12 h-12 rounded-full bg-racing-600/10 flex items-center justify-center mb-4">
+          <span class="text-2xl">🚚</span>
+        </div>
+        <h3 class="text-xl font-bold text-graphite-900 mb-2" data-i18n="trust5Title">ส่งไว ทันใจ</h3>
+        <p class="text-silver-600" data-i18n="trust5Desc">บริการจัดส่งรวดเร็ว ทั่วเชียงรายและพื้นที่ใกล้เคียง</p>
+      </div>
+      <div class="bg-graphite-50 rounded-xl p-7 border border-silver-200 hover:border-racing-400/30 transition-all duration-200">
+        <div class="w-12 h-12 rounded-full bg-racing-600/10 flex items-center justify-center mb-4">
+          <span class="text-2xl">🔧</span>
+        </div>
+        <h3 class="text-xl font-bold text-graphite-900 mb-2" data-i18n="trust6Title">ครบทุกประเภทอะไหล่</h3>
+        <p class="text-silver-600" data-i18n="trust6Desc">ระบบกันสะเทือน เบรก เครื่องยนต์ ระบบส่งกำลัง ครบจบในที่เดียว</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  BRANCHES                                              -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="py-20 md:py-28 bg-graphite-900 text-white">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-14">
+      <span class="text-racing-400 text-sm font-bold tracking-[0.2em] uppercase" data-i18n="branchesLabel">สาขาของเรา</span>
+      <div class="eng-divider w-16 mx-auto mt-3 mb-5"></div>
+      <h2 class="text-3xl md:text-5xl font-black" data-i18n="branchesTitle">3 สาขาทั่วเชียงราย</h2>
+      <p class="text-silver-400 mt-3" data-i18n="branchesSub">เลือกสาขาที่สะดวก บริการใกล้บ้านคุณ</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Branch 1 -->
+      <div class="branch-card bg-graphite-800 rounded-2xl p-7 border border-graphite-700 hover:border-racing-600/40">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-9 h-9 rounded-full bg-racing-600 flex items-center justify-center text-white font-bold text-sm">1</span>
+          <div>
+            <h3 class="font-bold text-lg">เจริญยนต์เชียงราย</h3>
+            <p class="text-silver-500 text-xs" data-i18n="branch1Sub">สาขาฝั่งหมิ่น — ถ.พหลโยธิน</p>
+          </div>
+        </div>
+        <div class="space-y-2 text-silver-400 text-sm">
+          <p class="flex items-start gap-2">
+            <span class="mt-0.5 text-racing-400">📍</span>
+            <a href="https://maps.google.com/?q=227/1+ถ.พหลโยธิน+เชียงราย" target="_blank" rel="noopener" class="hover:text-white transition-colors">227/1 ถ.พหลโยธิน, เชียงราย</a>
+          </p>
+          <p class="flex items-center gap-2">
+            <span class="text-racing-400">📞</span>
+            <a href="tel:+6653166989" class="hover:text-white transition-colors">053 166 989</a>
+          </p>
+          <a href="https://maps.google.com/?q=227/1+ถ.พหลโยธิน+เชียงราย" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 mt-2 text-xs text-racing-400 hover:text-racing-300 transition-colors">
+            <span data-i18n="viewMap">🗺️ ดูแผนที่</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Branch 2 -->
+      <div class="branch-card bg-graphite-800 rounded-2xl p-7 border border-graphite-700 hover:border-racing-600/40">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-9 h-9 rounded-full bg-racing-600 flex items-center justify-center text-white font-bold text-sm">2</span>
+          <div>
+            <h3 class="font-bold text-lg">เจริญยนต์ 2002 / ซีซีอาร์ ออโต้</h3>
+            <p class="text-silver-500 text-xs" data-i18n="branch2Sub">สาขาป่าก่อ — ถ.พหลโยธิน</p>
+          </div>
+        </div>
+        <div class="space-y-2 text-silver-400 text-sm">
+          <p class="flex items-start gap-2">
+            <span class="mt-0.5 text-racing-400">📍</span>
+            <a href="https://maps.app.goo.gl/zC3TiTvqYXZNQKPc8" target="_blank" rel="noopener" class="hover:text-white transition-colors">209/2-4 ถ.พหลโยธิน, เชียงราย</a>
+          </p>
+          <p class="flex items-center gap-2">
+            <span class="text-racing-400">📞</span>
+            <a href="tel:+6653719531" class="hover:text-white transition-colors">053 719 531</a>
+          </p>
+          <a href="https://maps.app.goo.gl/zC3TiTvqYXZNQKPc8" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 mt-2 text-xs text-racing-400 hover:text-racing-300 transition-colors">
+            <span data-i18n="viewMap">🗺️ ดูแผนที่</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Branch 3 -->
+      <div class="branch-card bg-graphite-800 rounded-2xl p-7 border border-graphite-700 hover:border-racing-600/40">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-9 h-9 rounded-full bg-racing-600 flex items-center justify-center text-white font-bold text-sm">3</span>
+          <div>
+            <h3 class="font-bold text-lg">เจริญยนต์แม่สาย</h3>
+            <p class="text-silver-500 text-xs" data-i18n="branch3Sub">สาขาแม่สาย — เวียงพางคำ</p>
+          </div>
+        </div>
+        <div class="space-y-2 text-silver-400 text-sm">
+          <p class="flex items-start gap-2">
+            <span class="mt-0.5 text-racing-400">📍</span>
+            <a href="https://maps.app.goo.gl/XUBKunb1EPC9B27X7" target="_blank" rel="noopener" class="hover:text-white transition-colors">เวียงพางคำ อ.แม่สาย, เชียงราย</a>
+          </p>
+          <p class="flex items-center gap-2">
+            <span class="text-racing-400">📞</span>
+            <a href="tel:+6653646465" class="hover:text-white transition-colors">053 646 465</a>
+          </p>
+          <a href="https://maps.app.goo.gl/XUBKunb1EPC9B27X7" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 mt-2 text-xs text-racing-400 hover:text-racing-300 transition-colors">
+            <span data-i18n="viewMap">🗺️ ดูแผนที่</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  LINE CONTACT                                           -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="py-20 md:py-28 bg-white">
+  <div class="max-w-4xl mx-auto px-6 text-center">
+    <span class="text-racing-600 text-sm font-bold tracking-[0.2em] uppercase" data-i18n="lineLabel">ติดต่อเรา</span>
+    <div class="eng-divider w-16 mx-auto mt-3 mb-5"></div>
+    <h2 class="text-3xl md:text-5xl font-black text-graphite-900 mb-3" data-i18n="lineTitle">เพิ่มเพื่อนทาง LINE</h2>
+    <p class="text-silver-600 max-w-xl mx-auto mb-8" data-i18n="lineDesc">สแกน QR Code เพื่อสอบถามราคา ตรวจสอบสต็อก หรือสั่งซื้ออะไหล่ ได้ง่ายๆ ผ่าน LINE</p>
+    <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+      <a href="https://line.me/R/ti/p/@ccrauto2009" target="_blank" rel="noopener" class="bg-white rounded-2xl p-4 shadow-lg border border-silver-200 hover:border-racing-400/40 transition-all duration-200 hover:-translate-y-1">
+        <img src="brands/line-qr.jpg" alt="LINE QR Code @ccrauto2009" class="w-48 h-48 md:w-56 md:h-56 object-contain">
+      </a>
+      <div class="text-left">
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-[#06c755]/10 rounded-full mb-4">
+          <span class="w-2 h-2 rounded-full bg-[#06c755]"></span>
+          <span class="text-[#06c755] font-bold text-sm">LINE Official</span>
+        </div>
+        <p class="text-2xl md:text-3xl font-black text-graphite-900">@ccrauto2009</p>
+        <p class="text-silver-500 mt-2 mb-6" data-i18n="lineAddText">หรือกดปุ่มด้านล่างเพื่อเพิ่มเพื่อน</p>
+        <a href="https://line.me/R/ti/p/@ccrauto2009" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2.5 px-7 py-3 bg-[#06c755] hover:bg-[#05b84e] text-white font-bold rounded-full transition-all duration-200">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.04 2 10.82c0 2.78 1.52 5.28 3.92 6.92.22.17.37.45.31.73l-.31 1.18-.2.76c-.05.2-.04.4.03.59.13.37.5.64.92.64h.01c.18 0 .36-.05.51-.14l2.28-1.28c.17-.1.36-.15.56-.15h.8c.5 0 .91.41.91.91v.6c0 .5.41.91.91.91h5.92c4.02 0 7.28-3.12 7.28-6.97V10.82C21.98 6.04 17.51 2 11.99 2zM12 15H8.96c-.53 0-.96-.43-.96-.96s.43-.96.96-.96H12c.53 0 .96.43.96.96s-.43.96-.96.96zm4-4H8.96c-.53 0-.96-.43-.96-.96s.43-.96.96-.96H16c.53 0 .96.43.96.96s-.43.96-.96.96z"/></svg>
+          <span data-i18n="lineAddBtn">เพิ่มเพื่อน @ccrauto2009</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  FINAL CTA BANNER                                      -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="cta-banner py-20 md:py-28 relative overflow-hidden">
+  <!-- Decorative elements -->
+  <div class="absolute inset-0 pointer-events-none opacity-[0.05]">
+    <svg class="w-full h-full" viewBox="0 0 1440 600" preserveAspectRatio="none">
+      <circle cx="100" cy="100" r="80" fill="none" stroke="#dc2626" stroke-width="0.5"/>
+      <circle cx="1340" cy="500" r="60" fill="none" stroke="#dc2626" stroke-width="0.5"/>
+      <rect x="1200" y="50" width="120" height="70" fill="none" stroke="white" stroke-width="0.5" rx="4"/>
+      <path d="M200 400 L300 350 L400 420 L500 380" fill="none" stroke="white" stroke-width="0.5"/>
+      <line x1="0" y1="300" x2="1440" y2="300" stroke="#dc2626" stroke-width="0.3"/>
+    </svg>
+  </div>
+
+  <!-- OEM Seal badge -->
+  <div class="absolute top-8 right-8 md:top-16 md:right-16 opacity-10 md:opacity-20">
+    <div class="w-24 h-24 md:w-32 md:h-32 rounded-full border-2 border-racing-500 flex items-center justify-center">
+      <div class="text-center">
+        <div class="text-racing-500 font-black text-sm md:text-lg leading-tight">OEM</div>
+        <div class="text-silver-500 text-[8px] md:text-xs mt-0.5">QUALITY</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative z-10 max-w-3xl mx-auto px-6 text-center">
+    <span class="text-racing-400 text-sm font-bold tracking-[0.2em] uppercase" data-i18n="ctaLabel">ค้นหาอะไหล่</span>
+    <div class="eng-divider w-16 mx-auto mt-3 mb-6"></div>
+    <h2 class="text-3xl md:text-6xl font-black text-white leading-tight mb-4" data-i18n="ctaTitle">
+      หาอะไหล่ไม่เจอ?
+    </h2>
+    <p class="text-xl md:text-2xl text-silver-400 font-medium mb-4" data-i18n="ctaSub">
+      ใช้ระบบค้นหาอะไหล่อัจฉริยะของเรา
+    </p>
+    <p class="text-silver-500 max-w-lg mx-auto mb-10" data-i18n="ctaDesc">
+      ค้นหาอะไหล่จาก 100,000+ รายการ รู้สต็อก รู้ราคา ทันที
+    </p>
+
+    <a href="#" target="_blank" rel="noopener"
+       class="group inline-flex items-center gap-3 px-10 py-5 bg-racing-600 hover:bg-racing-500 text-white 
+              font-bold text-xl rounded-full cta-glow transition-all duration-300">
+      <span class="text-2xl">🚗</span>
+      <span data-i18n="ctaBtn">ไปยังระบบค้นหาอะไหล่</span>
+      <svg class="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  FOOTER                                                -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<footer class="bg-graphite-900 border-t border-graphite-700 py-10">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="text-center md:text-left">
+        <p class="text-white font-bold text-lg">เจริญยนต์</p>
+        <p class="text-silver-500 text-sm" data-i18n="footerDesc">Charoen Yon Auto Parts — Chiang Rai<br>ผู้เชี่ยวชาญอะไหล่รถยนต์ ที่ช่างไว้วางใจ</p>
+      </div>
+      <div class="text-center md:text-right text-silver-500 text-sm">
+        <p>LINE: <a href="https://line.me/R/ti/p/@ccrauto2009" class="text-racing-400 hover:underline font-medium" target="_blank">@ccrauto2009</a></p>
+        <p>© 2025 เจริญยนต์ เชียงราย</p>
+      </div>
+    </div>
+    <div class="eng-divider-thin mt-6 mb-4"></div>
+    <p class="text-center text-silver-600 text-xs" data-i18n="footerTagline">ร้านอะไหล่รถยนต์ครบวงจร • มากว่า 50 ปี • 3 สาขาทั่วเชียงราย</p>
+  </div>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// LANGUAGE TOGGLE ENGINE
+// ══════════════════════════════════════════════════════════════
+const translations = {
+  th: {
+    heroBadge: 'ผู้เชี่ยวชาญอะไหล่ 3 สาขา · เชียงราย',
+    heroTagline1: 'ผู้เชี่ยวชาญอะไหล่รถยนต์',
+    heroTagline2: 'ที่ช่างไว้วางใจ',
+    heroDesc: 'ร้านอะไหล่รถยนต์ครบวงจร บริการด้วยความเชี่ยวชาญ มากประสบการณ์กว่า 50 ปี 3 สาขาทั่วเชียงราย',
+    statYears: 'ปี',
+    statBranches: 'สาขา',
+    statParts: 'รายการอะไหล่',
+    statBrands: 'แบรนด์ชั้นนำ',
+    heroCta: 'ค้นหาอะไหล่ / Search Parts',
+    aboutLabel: 'เรื่องราวของเรา',
+    aboutTitle: 'จากร้านดั้งเดิม สู่ผู้เชี่ยวชาญ<br class="hidden sm:block">อะไหล่ยุคดิจิทัล',
+    timeline1Title: 'ร้านอะไหล่ดั้งเดิม',
+    timeline1Desc: 'จุดเริ่มต้นร้านอะไหล่รถยนต์เล็กๆ ในเชียงราย สะสมความรู้และประสบการณ์',
+    timeline2Title: 'ขยายสาขา',
+    timeline2Desc: 'จากร้านเดียว สู่ 3 สาขาทั่วเชียงราย พร้อมคลังสินค้าขนาดใหญ่',
+    timeline3Title: 'ผู้เชี่ยวชาญอะไหล่',
+    timeline3Desc: 'ทีมงานมากประสบการณ์ รู้ลึกทุกยี่ห้อ อะไหล่ OEM และเทียบคุณภาพสูง',
+    timeline4Title: 'ยุคดิจิทัล',
+    timeline4Desc: 'ค้นหาอะไหล่ง่ายๆ ผ่านระบบออนไลน์ สั่งได้ทันที สะดวก รวดเร็ว',
+    brandsLabel: 'แบรนด์ที่เราเป็นตัวแทนจำหน่าย',
+    brandsTitle: 'แบรนด์ชั้นนำที่คุณวางใจได้',
+    brandsDesc: 'อะไหล่คุณภาพจากผู้ผลิตอุปกรณ์เดิม (OEM) และแบรนด์ระดับโลก',
+    trustLabel: 'ทำไมลูกค้าไว้ใจเรา',
+    trustTitle: 'เพราะเราคือผู้เชี่ยวชาญ<br class="hidden sm:block">ที่คุณวางใจได้',
+    trust1Title: 'เปิดมานาน ไว้ใจได้',
+    trust1Desc: 'มากว่า 50 ปี ที่เจริญยนต์เป็นที่พึ่งของช่างและเจ้าของรถในเชียงราย',
+    trust2Title: 'หลายสาขา หาได้สะดวก',
+    trust2Desc: '3 สาขาทั่วเชียงราย พร้อมคลังสินค้ารองรับทุกความต้องการ',
+    trust3Title: 'ให้คำแนะนำจริง',
+    trust3Desc: 'ทีมงานมากประสบการณ์ แนะนำอะไหล่ที่ใช่ ไม่ขายของที่ไม่จำเป็น',
+    trust4Title: 'อะไหล่ OEM แท้',
+    trust4Desc: 'ตัวแทนจำหน่ายแบรนด์ชั้นนำ อะไหล่แท้และเทียบคุณภาพสูง',
+    trust5Title: 'ส่งไว ทันใจ',
+    trust5Desc: 'บริการจัดส่งรวดเร็ว ทั่วเชียงรายและพื้นที่ใกล้เคียง',
+    trust6Title: 'ครบทุกประเภทอะไหล่',
+    trust6Desc: 'ระบบกันสะเทือน เบรก เครื่องยนต์ ระบบส่งกำลัง ครบจบในที่เดียว',
+    branchesLabel: 'สาขาของเรา',
+    branchesTitle: '3 สาขาทั่วเชียงราย',
+    branchesSub: 'เลือกสาขาที่สะดวก บริการใกล้บ้านคุณ',
+    branch1Sub: 'สาขาฝั่งหมิ่น — ถ.พหลโยธิน',
+    branch2Sub: 'สาขาป่าก่อ — ถ.พหลโยธิน',
+    branch3Sub: 'สาขาแม่สาย — เวียงพางคำ',
+    viewMap: '🗺️ ดูแผนที่',
+    lineLabel: 'ติดต่อเรา',
+    lineTitle: 'เพิ่มเพื่อนทาง LINE',
+    lineDesc: 'สแกน QR Code เพื่อสอบถามราคา ตรวจสอบสต็อก หรือสั่งซื้ออะไหล่ ได้ง่ายๆ ผ่าน LINE',
+    lineAddText: 'หรือกดปุ่มด้านล่างเพื่อเพิ่มเพื่อน',
+    lineAddBtn: 'เพิ่มเพื่อน @ccrauto2009',
+    ctaLabel: 'ค้นหาอะไหล่',
+    ctaTitle: 'หาอะไหล่ไม่เจอ?',
+    ctaSub: 'ใช้ระบบค้นหาอะไหล่อัจฉริยะของเรา',
+    ctaDesc: 'ค้นหาอะไหล่จาก 100,000+ รายการ รู้สต็อก รู้ราคา ทันที',
+    ctaBtn: 'ไปยังระบบค้นหาอะไหล่',
+    footerDesc: 'Charoen Yon Auto Parts — Chiang Rai<br>ผู้เชี่ยวชาญอะไหล่รถยนต์ ที่ช่างไว้วางใจ',
+    footerTagline: 'ร้านอะไหล่รถยนต์ครบวงจร • มากว่า 50 ปี • 3 สาขาทั่วเชียงราย'
+  },
+  en: {
+    heroBadge: '3 Branches · Chiang Rai',
+    heroTagline1: 'Automotive Parts Experts',
+    heroTagline2: 'Trusted by Mechanics',
+    heroDesc: 'Full-service auto parts retailer. Expert advice, 50+ years of experience, 3 branches across Chiang Rai.',
+    statYears: 'Years',
+    statBranches: 'Branches',
+    statParts: 'Parts Listings',
+    statBrands: 'Top Brands',
+    heroCta: '🔎 Search Parts',
+    aboutLabel: 'Our Story',
+    aboutTitle: 'From a Small Shop<br class="hidden sm:block">to Digital Age Experts',
+    timeline1Title: 'The Beginning',
+    timeline1Desc: 'A small auto parts shop in Chiang Rai, building knowledge and trust.',
+    timeline2Title: 'Expansion',
+    timeline2Desc: 'From one shop to 3 branches across Chiang Rai with a large warehouse.',
+    timeline3Title: 'Expertise',
+    timeline3Desc: 'Experienced team, deep knowledge of all brands, OEM & high-quality alternatives.',
+    timeline4Title: 'Digital Era',
+    timeline4Desc: 'Search parts online easily, order instantly — fast & convenient.',
+    brandsLabel: 'Brands We Carry',
+    brandsTitle: 'Trusted Brands You Can Rely On',
+    brandsDesc: 'Quality parts from OEM manufacturers and world-class brands.',
+    trustLabel: 'Why Customers Trust Us',
+    trustTitle: 'We Are the Experts<br class="hidden sm:block">You Can Count On',
+    trust1Title: 'Established & Trusted',
+    trust1Desc: '50+ years serving Chiang Rai\'s mechanics and car owners.',
+    trust2Title: 'Multiple Branches',
+    trust2Desc: '3 convenient locations across Chiang Rai with full inventory.',
+    trust3Title: 'Real Advice',
+    trust3Desc: 'Experienced staff who recommend the right parts, not unnecessary ones.',
+    trust4Title: 'Genuine OEM Parts',
+    trust4Desc: 'Authorized dealer of top brands — genuine & high-quality alternatives.',
+    trust5Title: 'Fast Delivery',
+    trust5Desc: 'Quick delivery across Chiang Rai and surrounding areas.',
+    trust6Title: 'Complete Range',
+    trust6Desc: 'Suspension, brakes, engine, drivetrain — everything in one place.',
+    branchesLabel: 'Our Branches',
+    branchesTitle: '3 Branches Across Chiang Rai',
+    branchesSub: 'Choose the branch closest to you.',
+    branch1Sub: 'Fang Min — Phahonyothin Rd',
+    branch2Sub: 'Pa Ko — Phahonyothin Rd',
+    branch3Sub: 'Mae Sai — Wiang Phang Kham',
+    viewMap: '🗺️ View Map',
+    lineLabel: 'Contact Us',
+    lineTitle: 'Add Us on LINE',
+    lineDesc: 'Scan the QR code to check prices, stock, or order parts easily via LINE.',
+    lineAddText: 'Or click the button below to add us',
+    lineAddBtn: 'Add Friend @ccrauto2009',
+    ctaLabel: 'Search Parts',
+    ctaTitle: "Can't Find a Part?",
+    ctaSub: 'Use our smart parts search system',
+    ctaDesc: 'Search 100,000+ parts. Check stock & prices instantly.',
+    ctaBtn: 'Go to Parts Search',
+    footerDesc: 'Charoen Yon Auto Parts — Chiang Rai<br>Trusted by mechanics since 1970',
+    footerTagline: 'Full-service auto parts • 50+ years • 3 branches across Chiang Rai'
+  },
+  mm: {
+    heroBadge: 'ဆိုင်ခွဲ ၃ ခု · ချင်းရိုင်',
+    heroTagline1: 'မော်တော်ယာဉ် အပိုပစ္စည်း ကျွမ်းကျင်သူများ',
+    heroTagline2: 'စက်ပြင်ဆရာများ ယုံကြည်စိတ်ချရသော',
+    heroDesc: 'ပြည့်စုံသော မော်တော်ယာဉ် အပိုပစ္စည်းဆိုင်။ အတွေ့အကြုံ နှစ် ၅၀ ကျော်၊ ချင်းရိုင်တွင် ဆိုင်ခွဲ ၃ ခု။',
+    statYears: 'နှစ်',
+    statBranches: 'ဆိုင်ခွဲ',
+    statParts: 'ပစ္စည်းစာရင်း',
+    statBrands: 'ထိပ်တန်းကုန်အမှတ်',
+    heroCta: '🔎 အပိုပစ္စည်းရှာရန်',
+    aboutLabel: 'ကျွန်ုပ်တို့၏ ဇာတ်လမ်း',
+    aboutTitle: 'အစဉ်အလာဆိုင်မှ<br class="hidden sm:block">ဒစ်ဂျစ်တယ်ခေတ် ကျွမ်းကျင်သူများဆီသို့',
+    timeline1Title: 'အစပြုခြင်း',
+    timeline1Desc: 'ချင်းရိုင်တွင် မော်တော်ယာဉ် အပိုပစ္စည်းဆိုင်ငယ်လေးမှ စတင်။',
+    timeline2Title: 'တိုးချဲ့ခြင်း',
+    timeline2Desc: 'ဆိုင်တစ်ဆိုင်မှ ချင်းရိုင်တစ်ဝန်း ဆိုင်ခွဲ ၃ ခုအထိ တိုးချဲ့။',
+    timeline3Title: 'ကျွမ်းကျင်မှု',
+    timeline3Desc: 'အတွေ့အကြုံရှိ အဖွဲ့သား၊ ကားအမှတ်တံဆိပ်တိုင်းကို နက်နက်နဲနဲသိကျွမ်း။',
+    timeline4Title: 'ဒစ်ဂျစ်တယ်ခေတ်',
+    timeline4Desc: 'အွန်လိုင်းမှ အပိုပစ္စည်းရှာရန် လွယ်ကူခြင်း၊ ချက်ချင်းမှာယူနိုင်ခြင်း။',
+    brandsLabel: 'ကျွန်ုပ်တို့ ဖြန့်ဖြူးသော ကုန်အမှတ်တံဆိပ်များ',
+    brandsTitle: 'ယုံကြည်စိတ်ချရသော ထိပ်တန်းကုန်အမှတ်များ',
+    brandsDesc: 'မူရင်းထုတ်လုပ်သူ (OEM) နှင့် ကမ္ဘာ့အဆင့်မီ ကုန်အမှတ်တံဆိပ်များမှ အရည်အသွေးပြည့် အပိုပစ္စည်းများ။',
+    trustLabel: 'ဖောက်သည်များ အဘယ်ကြောင့် ယုံကြည်ကြသနည်း',
+    trustTitle: 'ကျွန်ုပ်တို့သည် သင်ယုံကြည်စိတ်ချနိုင်သော<br class="hidden sm:block">ကျွမ်းကျင်သူများ ဖြစ်ပါသည်',
+    trust1Title: 'ရှည်ကြာစွာ တည်တံ့ခြင်း',
+    trust1Desc: 'နှစ် ၅၀ ကျော် ချင်းရိုင်ရှိ စက်ပြင်ဆရာများနှင့် ကားပိုင်ရှင်များ၏ အားထားရာ။',
+    trust2Title: 'ဆိုင်ခွဲများစွာ',
+    trust2Desc: 'ချင်းရိုင်တစ်ဝန်း ဆိုင်ခွဲ ၃ ခုတွင် ပစ္စည်းအပြည့်အစုံ။',
+    trust3Title: 'အကြံဉာဏ်အမှန်',
+    trust3Desc: 'အတွေ့အကြုံရှိဝန်ထမ်းများက သင့်တော်သော အပိုပစ္စည်းကို အကြံပြုပေးခြင်း။',
+    trust4Title: 'မူရင်း OEM အပိုပစ္စည်း',
+    trust4Desc: 'ထိပ်တန်းကုန်အမှတ်များ၏ တရားဝင် အရောင်းကိုယ်စားလှယ်။',
+    trust5Title: 'မြန်ဆန်သော ပို့ဆောင်မှု',
+    trust5Desc: 'ချင်းရိုင်တစ်ဝန်းနှင့် အနီးတစ်ဝိုက်သို့ အမြန်ပို့ဆောင်ပေးခြင်း။',
+    trust6Title: 'ပစ္စည်းအမျိုးအစား အပြည့်အစုံ',
+    trust6Desc: 'ဆိုင်းထိန်းစနစ်၊ ဘရိတ်၊ အင်ဂျင်၊ ဂီယာ — တစ်နေရာတည်းတွင် အကုန်အစုံ။',
+    branchesLabel: 'ကျွန်ုပ်တို့၏ ဆိုင်ခွဲများ',
+    branchesTitle: 'ချင်းရိုင်တစ်ဝန်း ဆိုင်ခွဲ ၃ ခု',
+    branchesSub: 'သင့်အနီးဆုံး ဆိုင်ခွဲကို ရွေးချယ်ပါ။',
+    branch1Sub: 'ဖန်မင် — ပဟောယောသိန် လမ်း',
+    branch2Sub: 'ပကို — ပဟောယောသိန် လမ်း',
+    branch3Sub: 'မေဆိုင် — ဝေါင်းဖန်ခမ်',
+    viewMap: '🗺️ မြေပုံကြည့်ရန်',
+    lineLabel: 'ဆက်သွယ်ရန်',
+    lineTitle: 'LINE တွင် မိတ်ဆွေထည့်ရန်',
+    lineDesc: 'စျေးနှုန်း၊ ပစ္စည်းရှိ/မရှိ စစ်ဆေးရန် သို့မဟုတ် LINE မှတစ်ဆင့် အမှာယူရန် QR ကုဒ်ကို စကင်ဖတ်ပါ။',
+    lineAddText: 'သို့မဟုတ် အောက်ပါခလုတ်ကို နှိပ်၍ မိတ်ဆွေထည့်ပါ',
+    lineAddBtn: 'မိတ်ဆွေထည့်ရန် @ccrauto2009',
+    ctaLabel: 'အပိုပစ္စည်းရှာရန်',
+    ctaTitle: 'အပိုပစ္စည်း ရှာမတွေ့ဘူးလား?',
+    ctaSub: 'ကျွန်ုပ်တို့၏ ဉာဏ်ရည်ထက်မြက်သော အပိုပစ္စည်းရှာဖွေရေးစနစ်ကို သုံးပါ',
+    ctaDesc: 'အပိုပစ္စည်း ၁၀၀,၀၀၀+ မှ ရှာဖွေပါ။ စတော့နှင့် စျေးနှုန်းကို ချက်ချင်းသိရှိပါ။',
+    ctaBtn: 'အပိုပစ္စည်းရှာဖွေရေးစနစ်သို့ သွားရန်',
+    footerDesc: 'Charoen Yon Auto Parts — ချင်းရိုင်<br>စက်ပြင်ဆရာများ ယုံကြည်စိတ်ချရသော ၁၉၇၀ ကတည်းက',
+    footerTagline: 'မော်တော်ယာဉ် အပိုပစ္စည်းအပြည့်အစုံ • နှစ် ၅၀ ကျော် • ချင်းရိုင်တစ်ဝန်း ဆိုင်ခွဲ ၃ ခု'
+  },
+  lo: {
+    heroBadge: '3 ສາຂາ · ຊຽງຮາຍ',
+    heroTagline1: 'ຜູ້ຊ່ຽວຊານອາໄຫຼ່ລົດຍົນ',
+    heroTagline2: 'ທີ່ຊ່າງໄວ້ໃຈ',
+    heroDesc: 'ຮ້ານອາໄຫຼ່ລົດຍົນຄົບວົງຈອນ ດ້ວຍຄວາມຊ່ຽວຊານ ປະສົບການກວ່າ 50 ປີ 3 ສາຂາທົ່ວຊຽງຮາຍ.',
+    statYears: 'ປີ',
+    statBranches: 'ສາຂາ',
+    statParts: 'ລາຍການອາໄຫຼ່',
+    statBrands: 'ຍີ່ຫໍ້ຊັ້ນນຳ',
+    heroCta: '🔎 ຄົ້ນຫາອາໄຫຼ່',
+    aboutLabel: 'ເລື່ອງລາວຂອງພວກເຮົາ',
+    aboutTitle: 'ຈາກຮ້ານດັ້ງເດີມ ສູ່ຜູ້ຊ່ຽວຊານ<br class="hidden sm:block">ອາໄຫຼ່ຍຸກດິຈິຕອນ',
+    timeline1Title: 'ຮ້ານອາໄຫຼ່ດັ້ງເດີມ',
+    timeline1Desc: 'ຈຸດເລີ່ມຕົ້ນຮ້ານອາໄຫຼ່ລົດຍົນນ້ອຍໆ ໃນຊຽງຮາຍ ສະສົມຄວາມຮູ້ແລະປະສົບການ.',
+    timeline2Title: 'ຂະຫຍາຍສາຂາ',
+    timeline2Desc: 'ຈາກຮ້ານດຽວ ສູ່ 3 ສາຂາທົ່ວຊຽງຮາຍ ພ້ອມສາງໃຫຍ່.',
+    timeline3Title: 'ຜູ້ຊ່ຽວຊານອາໄຫຼ່',
+    timeline3Desc: 'ທີມງານມີປະສົບການ ຮູ້ລຶກທຸກຍີ່ຫໍ້ ອາໄຫຼ່ OEM ແລະ ຄຸນນະພາບສູງ.',
+    timeline4Title: 'ຍຸກດິຈິຕອນ',
+    timeline4Desc: 'ຄົ້ນຫາອາໄຫຼ່ງ່າຍໆ ຜ່ານລະບົບອອນລາຍ ສັ່ງໄດ້ທັນທີ ສະດວກ ວ່ອງໄວ.',
+    brandsLabel: 'ຍີ່ຫໍ້ທີ່ພວກເຮົາເປັນຕົວແທນຈຳໜ່າຍ',
+    brandsTitle: 'ຍີ່ຫໍ້ຊັ້ນນຳທີ່ທ່ານວາງໃຈໄດ້',
+    brandsDesc: 'ອາໄຫຼ່ຄຸນນະພາບຈາກຜູ້ຜະລິດອຸປະກອນເດີມ (OEM) ແລະ ຍີ່ຫໍ້ລະດັບໂລກ.',
+    trustLabel: 'ເປັນຫຍັງລູກຄ້າໄວ້ໃຈພວກເຮົາ',
+    trustTitle: 'ເພາະພວກເຮົາຄືຜູ້ຊ່ຽວຊານ<br class="hidden sm:block">ທີ່ທ່ານວາງໃຈໄດ້',
+    trust1Title: 'ເປີດມາດົນ ໄວ້ໃຈໄດ້',
+    trust1Desc: 'ກວ່າ 50 ປີ ທີ່ເຈຣິດຍົນເປັນທີ່ເພິ່ງຂອງຊ່າງແລະເຈົ້າຂອງລົດໃນຊຽງຮາຍ.',
+    trust2Title: 'ຫຼາຍສາຂາ ຫາໄດ້ສະດວກ',
+    trust2Desc: '3 ສາຂາທົ່ວຊຽງຮາຍ ພ້ອມສາງສິນຄ້າຮອງຮັບທຸກຄວາມຕ້ອງການ.',
+    trust3Title: 'ໃຫ້ຄຳແນະນຳແທ້',
+    trust3Desc: 'ທີມງານມີປະສົບການ ແນະນຳອາໄຫຼ່ທີ່ຖືກຕ້ອງ ບໍ່ຂາຍຂອງທີ່ບໍ່ຈຳເປັນ.',
+    trust4Title: 'ອາໄຫຼ່ OEM ແທ້',
+    trust4Desc: 'ຕົວແທນຈຳໜ່າຍຍີ່ຫໍ້ຊັ້ນນຳ ອາໄຫຼ່ແທ້ແລະທຽບຄຸນນະພາບສູງ.',
+    trust5Title: 'ສົ່ງໄວ ທັນໃຈ',
+    trust5Desc: 'ບໍລິການຈັດສົ່ງວ່ອງໄວ ທົ່ວຊຽງຮາຍແລະພື້ນທີ່ໃກ້ຄຽງ.',
+    trust6Title: 'ຄົບທຸກປະເພດອາໄຫຼ່',
+    trust6Desc: 'ລະບົບກັນສັ່ນ ເບຣກ ເຄື່ອງຈັກ ລະບົບສົ່ງກຳລັງ ຄົບຈົບໃນທີ່ດຽວ.',
+    branchesLabel: 'ສາຂາຂອງພວກເຮົາ',
+    branchesTitle: '3 ສາຂາທົ່ວຊຽງຮາຍ',
+    branchesSub: 'ເລືອກສາຂາທີ່ສະດວກ ໃກ້ບ້ານທ່ານ.',
+    branch1Sub: 'ຝັ່ງໝິ່ນ — ຖ.ພະຫົນໂຍທິນ',
+    branch2Sub: 'ປ່າກໍ່ — ຖ.ພະຫົນໂຍທິນ',
+    branch3Sub: 'ແມ່ສາຍ — ວຽງພາງຄຳ',
+    viewMap: '🗺️ ເບິ່ງແຜນທີ່',
+    lineLabel: 'ຕິດຕໍ່ພວກເຮົາ',
+    lineTitle: 'ເພີ່ມເພື່ອນທາງ LINE',
+    lineDesc: 'ສະແກນ QR Code ເພື່ອສອບຖາມລາຄາ ກວດສອບສະຕັອກ ຫຼື ສັ່ງຊື້ອາໄຫຼ່ ຜ່ານ LINE ງ່າຍໆ.',
+    lineAddText: 'ຫຼືກົດປຸ່ມດ້ານລຸ່ມເພື່ອເພີ່ມເພື່ອນ',
+    lineAddBtn: 'ເພີ່ມເພື່ອນ @ccrauto2009',
+    ctaLabel: 'ຄົ້ນຫາອາໄຫຼ່',
+    ctaTitle: 'ຫາອາໄຫຼ່ບໍ່ເຈີ?',
+    ctaSub: 'ໃຊ້ລະບົບຄົ້ນຫາອາໄຫຼ່ອັດສະລິຍະຂອງພວກເຮົາ',
+    ctaDesc: 'ຄົ້ນຫາອາໄຫຼ່ຈາກ 100,000+ ລາຍການ ຮູ້ສະຕັອກ ຮູ້ລາຄາ ທັນທີ.',
+    ctaBtn: 'ໄປຍັງລະບົບຄົ້ນຫາອາໄຫຼ່',
+    footerDesc: 'Charoen Yon Auto Parts — ຊຽງຮາຍ<br>ຜູ້ຊ່ຽວຊານອາໄຫຼ່ລົດຍົນ ທີ່ຊ່າງໄວ້ໃຈ',
+    footerTagline: 'ຮ້ານອາໄຫຼ່ລົດຍົນຄົບວົງຈອນ • ກວ່າ 50 ປີ • 3 ສາຂາທົ່ວຊຽງຮາຍ'
+  }
+};
+
+function setLang(lang) {
+  const t = translations[lang] || translations.th;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) {
+      el.innerHTML = t[key];
+    }
+  });
+  // Update active button
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.remove('bg-racing-600', 'text-white');
+    btn.classList.add('text-silver-400');
+  });
+  document.querySelector('.lang-' + lang).classList.add('bg-racing-600', 'text-white');
+  document.querySelector('.lang-' + lang).classList.remove('text-silver-400');
+  localStorage.setItem('jaruen_lang', lang);
+}
+
+// Restore language from localStorage
+(function() {
+  const saved = localStorage.getItem('jaruen_lang') || 'th';
+  setLang(saved);
+})();
+</script>
+</body>
+</html>
